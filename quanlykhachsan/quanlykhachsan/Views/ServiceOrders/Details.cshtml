@@ -1,0 +1,76 @@
+﻿@model ServiceOrder
+
+@{
+    ViewBag.Title = "Chi tiết đơn đặt dịch vụ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Đơn đặt dịch vụ", Url.Action("Index", "ServiceOrders")),
+        ("Chi tiết", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-info-circle me-2"></i> @ViewBag.Title</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-concierge-bell me-2"></i> Đơn đặt dịch vụ #@Model.OrderId</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4 text-primary fw-bold">Mã đơn</dt>
+                        <dd class="col-sm-8">@Model.OrderId</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Mã đặt phòng</dt>
+                        <dd class="col-sm-8">@Model.BookingId</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Dịch vụ</dt>
+                        <dd class="col-sm-8">@Model.Service.TenDichVu</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Số lượng</dt>
+                        <dd class="col-sm-8">@Model.SoLuong</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Ngày đặt</dt>
+                        <dd class="col-sm-8">@Model.NgayDat.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Tổng giá (VND)</dt>
+                        <dd class="col-sm-8">@Model.TongGia.ToString("N0")</dd>
+                    </dl>
+
+                    <div class="mt-4">
+                        <a href="@Url.Action("Edit", new { id = Model.OrderId })" class="btn btn-warning"><i class="fas fa-edit me-2"></i> Sửa</a>
+                        <a href="@Url.Action("Index")" class="btn btn-secondary ms-2"><i class="fas fa-arrow-left me-2"></i> Quay lại</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #007bff;
+    }
+
+    .card-body {
+        background-color: #f8f9fa;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

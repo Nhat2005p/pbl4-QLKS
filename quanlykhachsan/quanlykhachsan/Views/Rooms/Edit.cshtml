@@ -1,0 +1,97 @@
+﻿@model Room
+
+@{
+    ViewBag.Title = "Sửa thông tin phòng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold">@ViewBag.Title</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Chỉnh sửa phòng: @Model.SoPhong</h5>
+            </div>
+            <div class="card-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.RoomId)
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.SoPhong, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.SoPhong, new { htmlAttributes = new { @class = "form-control shadow-sm", @placeholder = "Nhập số phòng..." } })
+                    @Html.ValidationMessageFor(model => model.SoPhong, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.LoaiPhong, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.DropDownListFor(model => model.LoaiPhong, new SelectList(new[] { "VIP", "Thường", "Đơn", "Đôi" }), "-- Chọn loại phòng --", new { @class = "form-control shadow-sm" })
+                    @Html.ValidationMessageFor(model => model.LoaiPhong, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.TrangThai, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.DropDownListFor(model => model.TrangThai, new SelectList(new[] { "Trống", "Đã đặt", "Đang sử dụng" }), "-- Chọn trạng thái --", new { @class = "form-control shadow-sm" })
+                    @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.GiaCoBan, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.GiaCoBan, new { htmlAttributes = new { @class = "form-control shadow-sm", @type = "number", @step = "0.01", @placeholder = "Nhập giá cơ bản..." } })
+                    @Html.ValidationMessageFor(model => model.GiaCoBan, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.NgayTao, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.NgayTao, new { htmlAttributes = new { @class = "form-control shadow-sm", @readonly = "readonly" } })
+                    @Html.ValidationMessageFor(model => model.NgayTao, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary shadow-sm">Lưu</button>
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary ms-2 shadow-sm" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .form-label {
+        color: #343a40;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        transition: border-color 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+        }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

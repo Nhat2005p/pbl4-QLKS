@@ -1,0 +1,110 @@
+﻿@model Invoice
+
+@{
+    ViewBag.Title = "Chi tiết hóa đơn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Hóa đơn", Url.Action("Index", "Invoices")),
+        ("Chi tiết", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-file-invoice me-2"></i> @ViewBag.Title</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i> Hóa đơn #@Model.InvoiceId</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h6 class="text-primary fw-bold">Thông tin hóa đơn</h6>
+                    <p><strong>Mã hóa đơn:</strong> @Model.InvoiceId</p>
+                    <p><strong>Mã đặt phòng:</strong> @Model.BookingId</p>
+                    <p><strong>Khách hàng:</strong> @Model.Booking.Customer.HoTen</p>
+                    <p><strong>Tổng tiền:</strong> @Model.TongTien.ToString("N0") VND</p>
+                    <p><strong>Phương thức thanh toán:</strong> @Model.PhuongThucThanhToan</p>
+                    <p><strong>Ngày xuất hóa đơn:</strong> @Model.NgayXuatHoaDon.ToString("dd/MM/yyyy")</p>
+                    <p>
+                        <strong>Trạng thái:</strong>
+                        <span class="badge @(Model.TrangThai == "Đã thanh toán" ? "bg-success" : Model.TrangThai == "Đang chờ" ? "bg-warning" : "bg-danger")">
+                            @Model.TrangThai
+                        </span>
+                    </p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <h6 class="text-primary fw-bold">Thông tin đặt phòng</h6>
+                    <p><strong>Số phòng:</strong> @Model.Booking.Room.SoPhong</p>
+                    <p><strong>Ngày nhận phòng:</strong> @Model.Booking.NgayNhanPhong.ToString("dd/MM/yyyy")</p>
+                    <p><strong>Ngày trả phòng:</strong> @Model.Booking.NgayTraPhong.ToString("dd/MM/yyyy")</p>
+                    <p><strong>Trạng thái đặt phòng:</strong> @Model.Booking.TrangThai</p>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button onclick="window.print()" class="btn btn-primary shadow-sm"><i class="fas fa-print me-2"></i> In hóa đơn</button>
+                @using (Html.BeginForm("SendInvoice", "Invoices", new { id = Model.InvoiceId }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-success shadow-sm ms-2"><i class="fas fa-envelope me-2"></i> Gửi qua Email</button>
+                }
+                <a href="@Url.Action("Index")" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+    .card-header {
+        background-color: #007bff;
+    }
+    .card-body {
+        background-color: #f8f9fa;
+    }
+    .badge {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+    .btn:hover {
+        transform: scale(1.05);
+    }
+    @media print {
+        .btn, .breadcrumb, .navbar, .footer, #backToTop {
+            display: none;
+        }
+        .main-content {
+            padding-top: 0;
+        }
+        .card {
+            box-shadow: none;
+            border: 1px solid #dee2e6;
+        }
+    }
+</style>

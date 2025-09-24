@@ -1,0 +1,68 @@
+﻿@model Invoice
+
+@{
+    ViewBag.Title = "Hoàn tiền/Hủy dịch vụ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Hóa đơn", Url.Action("Index", "Invoices")),
+        ("Hoàn tiền/Hủy", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-undo me-2"></i> @ViewBag.Title</h2>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-warning text-white">
+            <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i> Xác nhận hoàn tiền hoặc hủy dịch vụ</h5>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <p><strong>Hóa đơn #@Model.InvoiceId</strong></p>
+                <p>Khách hàng: @Model.Booking.Customer.HoTen</p>
+                <p>Tổng tiền: @Model.TongTien.ToString("N0") VND</p>
+                <p>Trạng thái hiện tại: @Model.TrangThai</p>
+            </div>
+
+            <div class="mt-4">
+                @using (Html.BeginForm("Refund", "Invoices", new { id = Model.InvoiceId, actionType = "Refund" }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger shadow-sm"><i class="fas fa-undo me-2"></i> Hoàn tiền</button>
+                }
+                @using (Html.BeginForm("Refund", "Invoices", new { id = Model.InvoiceId, actionType = "Cancel" }, FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-times me-2"></i> Hủy dịch vụ</button>
+                }
+                <a href="@Url.Action("Index")" class="btn btn-primary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #ffc107;
+    }
+
+    .card-body {
+        background-color: #f8f9fa;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

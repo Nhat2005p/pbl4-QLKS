@@ -1,0 +1,63 @@
+# ===== IDE / Hệ điều hành =====
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.DS_Store
+Thumbs.db
+
+# ===== .NET build =====
+bin/
+obj/
+out/
+artifacts/
+Generated\ Files/
+
+# ===== Test & coverage =====
+TestResults/
+*.coverage
+*.coveragexml
+
+# ===== NuGet =====
+packages/
+*.nupkg
+*.snupkg
+# Nếu dùng 'packages.config' restore về packages/: để nguyên dòng trên
+
+# ===== Resharper / Rider =====
+_ReSharper*/
+*.DotSettings.user
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== ASP.NET / dữ liệu local =====
+App_Data/
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== Cấu hình máy cục bộ / publish =====
+# (Các profile publish có thể chứa mật khẩu/secret)
+Properties/PublishProfiles/*.pubxml
+Properties/PublishProfiles/*.pubxml.user
+
+# ===== Secrets / appsettings (tuỳ chọn) =====
+# Mặc định NÊN commit appsettings.json (không chứa secret).
+# Nếu bạn để secret ở file Development/local thì bỏ qua:
+appsettings.*.local.json
+# appsettings.Development.json   # <- BỎ DẤU # nếu file này có secret
+secrets.json
+
+# ===== Frontend (nếu có trong solution) =====
+node_modules/
+dist/
+build/
+*.map
+.env

@@ -1,0 +1,97 @@
+﻿@model Voucher
+
+@{
+    ViewBag.Title = "Xóa mã giảm giá";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Mã giảm giá", Url.Action("Index", "Vouchers")),
+        ("Xóa", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-trash-alt me-2"></i> @ViewBag.Title</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i> Xác nhận xóa mã giảm giá</h5>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-danger mb-4">Bạn có chắc chắn muốn xóa mã giảm giá "@Model.MaGiamGia" không?</h5>
+
+                    <dl class="row">
+                        <dt class="col-sm-4 text-primary fw-bold">Mã giảm giá</dt>
+                        <dd class="col-sm-8">@Model.MaGiamGia</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Loại giảm giá</dt>
+                        <dd class="col-sm-8">@Model.LoaiGiamGia</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Giá trị giảm</dt>
+                        <dd class="col-sm-8">@(Model.LoaiGiamGia == "Phần trăm" ? Model.GiaTriGiam.ToString("0") + "%" : Model.GiaTriGiam.ToString("N0") + " VND")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Số tiền đặt tối thiểu (VND)</dt>
+                        <dd class="col-sm-8">@Model.SoTienDatToiThieu.ToString("N0")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Giảm giá tối đa (VND)</dt>
+                        <dd class="col-sm-8">@(Model.GiamGiaToiDa.HasValue ? Model.GiamGiaToiDa.Value.ToString("N0") : "Không giới hạn")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Ngày bắt đầu</dt>
+                        <dd class="col-sm-8">@Model.NgayBatDau.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Ngày kết thúc</dt>
+                        <dd class="col-sm-8">@Model.NgayKetThuc.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Trạng thái</dt>
+                        <dd class="col-sm-8">@(Model.TrangThaiHoatDong ? "Hoạt động" : "Không hoạt động")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Số lượng tối đa</dt>
+                        <dd class="col-sm-8">@Model.SoLuongSuDungToiDa</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Số lượng đã sử dụng</dt>
+                        <dd class="col-sm-8">@Model.SoLuongDaSuDung</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Mô tả</dt>
+                        <dd class="col-sm-8">@Model.MoTa</dd>
+                    </dl>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-danger shadow-sm"><i class="fas fa-trash me-2"></i> Xóa</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Hủy</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #dc3545;
+    }
+
+    .card-body {
+        background-color: #f8f9fa;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

@@ -1,0 +1,127 @@
+﻿@model Inventory
+
+@{
+    ViewBag.Title = "Chi tiết mặt hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 animate__animated animate__zoomIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-info-circle me-2"></i> @ViewBag.Title</h2>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-box me-2"></i> Mặt hàng: @Model.TenMatHang</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="https://via.placeholder.com/150" alt="Hình ảnh mặt hàng" class="rounded-circle mb-3" style="width: 150px; height: 150px;">
+                        <h4>@Model.TenMatHang</h4>
+                        <p class="text-muted">Nhấn để xem chi tiết</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card-back">
+                <div class="card shadow-lg">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-box me-2"></i> Mặt hàng: @Model.TenMatHang</h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-3 text-primary"><i class="fas fa-box-open me-2"></i> Tên mặt hàng</dt>
+                            <dd class="col-sm-9">@Model.TenMatHang</dd>
+
+                            <dt class="col-sm-3 text-primary"><i class="fas fa-cubes me-2"></i> Số lượng</dt>
+                            <dd class="col-sm-9">
+                                @Model.SoLuong
+                                @if (Model.SoLuong < 5)
+                                {
+                                    <span class="badge bg-danger ms-2">Cảnh báo: Số lượng thấp</span>
+                                }
+                            </dd>
+
+                            <dt class="col-sm-3 text-primary"><i class="fas fa-money-bill me-2"></i> Đơn giá</dt>
+                            <dd class="col-sm-9">@Model.DonGia.ToString("N0") VNĐ</dd>
+
+                            <dt class="col-sm-3 text-primary"><i class="fas fa-calendar-alt me-2"></i> Ngày cập nhật</dt>
+                            <dd class="col-sm-9">@Model.NgayCapNhat.ToString("dd/MM/yyyy")</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        @Html.ActionLink("Sửa", "Edit", new { id = Model.ItemId }, new { @class = "btn btn-warning me-2 shadow-sm" })
+        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    .flip-card {
+        perspective: 1000px;
+    }
+
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        transition: transform 0.6s;
+        transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+        transform: rotateY(180deg);
+    }
+
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+        border: none;
+    }
+
+    .card-header {
+        background-color: #1e3a8a; /* Xanh dương đậm */
+    }
+
+    .card-body {
+        background-color: #fefcbf; /* Vàng nhạt */
+    }
+
+    .row dt {
+        font-weight: 600;
+    }
+
+    .row dd {
+        color: #4b5563;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+    .low-stock {
+        color: #dc2626; /* Đỏ */
+        font-weight: bold;
+    }
+</style>

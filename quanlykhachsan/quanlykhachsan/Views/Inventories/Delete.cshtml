@@ -1,0 +1,87 @@
+﻿@model Inventory
+
+@{
+    ViewBag.Title = "Xóa mặt hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 animate__animated animate__zoomIn">
+    <h2 class="text-danger mb-4 fw-bold"><i class="fas fa-trash-alt me-2"></i> @ViewBag.Title</h2>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i> Xác nhận xóa mặt hàng: @Model.TenMatHang</h5>
+        </div>
+        <div class="card-body">
+            <h4 class="text-muted mb-4">Bạn có chắc chắn muốn xóa mặt hàng này?</h4>
+            <dl class="row">
+                <dt class="col-sm-3 text-primary"><i class="fas fa-box-open me-2"></i> Tên mặt hàng</dt>
+                <dd class="col-sm-9">@Model.TenMatHang</dd>
+
+                <dt class="col-sm-3 text-primary"><i class="fas fa-cubes me-2"></i> Số lượng</dt>
+                <dd class="col-sm-9">
+                    @Model.SoLuong
+                    @if (Model.SoLuong < 5)
+                    {
+                        <span class="badge bg-danger ms-2">Cảnh báo: Số lượng thấp</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3 text-primary"><i class="fas fa-money-bill me-2"></i> Đơn giá</dt>
+                <dd class="col-sm-9">@Model.DonGia.ToString("N0") VNĐ</dd>
+
+                <dt class="col-sm-3 text-primary"><i class="fas fa-calendar-alt me-2"></i> Ngày cập nhật</dt>
+                <dd class="col-sm-9">@Model.NgayCapNhat.ToString("dd/MM/yyyy")</dd>
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-danger shadow-sm"><i class="fas fa-trash me-2"></i> Xóa</button>
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary ms-2 shadow-sm" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+        transition: transform 0.3s;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+    .card-header {
+        background-color: #1e3a8a; /* Xanh dương đậm */
+    }
+
+    .card-body {
+        background-color: #fefcbf; /* Vàng nhạt */
+    }
+
+    .row dt {
+        font-weight: 600;
+    }
+
+    .row dd {
+        color: #4b5563;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

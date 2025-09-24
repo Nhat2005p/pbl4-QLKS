@@ -1,0 +1,193 @@
+﻿@model Booking
+
+@{
+    ViewBag.Title = "Tạo đặt phòng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Đặt phòng", Url.Action("Index", "Bookings")),
+        ("Tạo mới", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-calendar-plus me-2"></i> @ViewBag.Title</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-calendar-plus me-2"></i> Tạo đặt phòng mới</h5>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.CustomerId, "Khách hàng", new { @class = "form-label fw-bold text-primary" })
+                            @Html.DropDownListFor(model => model.CustomerId, (SelectList)ViewBag.CustomerId, "Chọn khách hàng", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.CustomerId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.RoomId, "Phòng", new { @class = "form-label fw-bold text-primary" })
+                            @Html.DropDownListFor(model => model.RoomId, (SelectList)ViewBag.RoomId, "Chọn phòng", new { @class = "form-select", id = "roomId" })
+                            @Html.ValidationMessageFor(model => model.RoomId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.NgayNhanPhong, "Ngày nhận phòng", new { @class = "form-label fw-bold text-primary" })
+                            @Html.EditorFor(model => model.NgayNhanPhong, new { htmlAttributes = new { @class = "form-control", type = "date", id = "checkInDate" } })
+                            @Html.ValidationMessageFor(model => model.NgayNhanPhong, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.NgayTraPhong, "Ngày trả phòng", new { @class = "form-label fw-bold text-primary" })
+                            @Html.EditorFor(model => model.NgayTraPhong, new { htmlAttributes = new { @class = "form-control", type = "date", id = "checkOutDate" } })
+                            @Html.ValidationMessageFor(model => model.NgayTraPhong, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-primary">Tổng tiền (VND)</label>
+                            <p class="form-control-plaintext" id="totalPrice">0</p>
+                            @Html.HiddenFor(model => model.TongTien, new { id = "totalPriceInput" })
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-primary">Thông tin giá</label>
+                            <ul class="list-group" id="priceDetails">
+                                <li class="list-group-item text-info">Vui lòng chọn ngày để xem giá</li>
+                            </ul>
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.TienCoc, "Tiền cọc (VND)", new { @class = "form-label fw-bold text-primary" })
+                            @Html.EditorFor(model => model.TienCoc, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.TienCoc, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.TrangThai, "Trạng thái", new { @class = "form-label fw-bold text-primary" })
+                            @Html.DropDownListFor(model => model.TrangThai, new SelectList(new[] { "Đang chờ", "Đã xác nhận", "Đã hủy" }), "Chọn trạng thái", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary shadow-sm"><i class="fas fa-save me-2"></i> Đặt phòng</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Quay lại</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        // Tính giá phòng và hiển thị thông tin giá
+        function calculatePrice() {
+            var roomId = $('#roomId').val();
+            var checkInDate = $('#checkInDate').val();
+            var checkOutDate = $('#checkOutDate').val();
+
+            if (roomId && checkInDate && checkOutDate) {
+                $.ajax({
+                    url: '@Url.Action("GetRoomPrice", "Bookings")',
+                    type: 'GET',
+                    data: { roomId: roomId, checkIn: checkInDate, checkOut: checkOutDate },
+                    success: function(data) {
+                        // Hiển thị tổng giá
+                        $('#totalPrice').text(data.price.toLocaleString('vi-VN') + ' VND');
+                        $('#totalPriceInput').val(data.price);
+
+                        // Hiển thị chi tiết giá từng ngày
+                        var priceDetails = $('#priceDetails');
+                        priceDetails.empty();
+                        if (data.details && data.details.length > 0) {
+                            $.each(data.details, function(index, detail) {
+                                priceDetails.append(
+                                    '<li class="list-group-item">' +
+                                    detail.date + ': ' +
+                                    detail.price.toLocaleString('vi-VN') + ' VND - ' +
+                                    detail.description +
+                                    '</li>'
+                                );
+                            });
+                        } else {
+                            priceDetails.append('<li class="list-group-item text-info">Không có thông tin giá</li>');
+                        }
+                    },
+                    error: function() {
+                        $('#totalPrice').text('Lỗi khi tính giá');
+                        $('#priceDetails').html('<li class="list-group-item text-danger">Không thể lấy thông tin giá</li>');
+                    }
+                });
+
+                // Kiểm tra phòng trống
+                $.ajax({
+                    url: '@Url.Action("CheckAvailability", "Bookings")',
+                    type: 'GET',
+                    data: { roomId: roomId, checkIn: checkInDate, checkOut: checkOutDate },
+                    success: function(data) {
+                        if (!data.isAvailable) {
+                            alert('Phòng không còn trống trong khoảng thời gian này!');
+                        }
+                    },
+                    error: function() {
+                        alert('Lỗi khi kiểm tra phòng trống.');
+                    }
+                });
+            }
+        }
+
+        $('#roomId, #checkInDate, #checkOutDate').on('change', calculatePrice);
+    </script>
+}
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #007bff;
+    }
+
+    .card-body {
+        background-color: #f8f9fa;
+    }
+
+    .form-label {
+        color: #007bff;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        transition: border-color 0.3s;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+        }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+    .list-group-item {
+        border-radius: 8px;
+        margin-bottom: 5px;
+    }
+</style>

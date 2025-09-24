@@ -1,0 +1,76 @@
+﻿@model Service
+
+@{
+    ViewBag.Title = "Xóa dịch vụ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Dịch vụ", Url.Action("Index", "Services")),
+        ("Xóa", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-trash-alt me-2"></i> @ViewBag.Title</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i> Xác nhận xóa dịch vụ</h5>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-danger mb-4">Bạn có chắc chắn muốn xóa dịch vụ "@Model.TenDichVu" không?</h5>
+
+                    <dl class="row">
+                        <dt class="col-sm-4 text-primary fw-bold">Tên dịch vụ</dt>
+                        <dd class="col-sm-8">@Model.TenDichVu</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Giá (VND)</dt>
+                        <dd class="col-sm-8">@Model.Gia.ToString("N0")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Tự động tính phí</dt>
+                        <dd class="col-sm-8">@(Model.TuDongTinhPhi ? "Có" : "Không")</dd>
+
+                        <dt class="col-sm-4 text-primary fw-bold">Danh mục</dt>
+                        <dd class="col-sm-8">@Model.DanhMuc</dd>
+                    </dl>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-danger shadow-sm"><i class="fas fa-trash me-2"></i> Xóa</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Hủy</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #dc3545;
+    }
+
+    .card-body {
+        background-color: #f8f9fa;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

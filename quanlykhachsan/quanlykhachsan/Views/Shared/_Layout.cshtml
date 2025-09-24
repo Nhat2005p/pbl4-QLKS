@@ -1,0 +1,452 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Khách sạn Sang Trọng</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Font Awesome (cho biểu tượng) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" />
+    <!-- Google Fonts (cho font chữ sang trọng) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    @RenderSection("Styles", required: false)
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+            margin: 0;
+            position: relative;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.9), rgba(0, 86, 179, 0.9));
+            transition: all 0.3s ease;
+            padding: 15px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .navbar.scrolled {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #007bff !important;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .navbar-brand img {
+            height: 45px;
+            margin-right: 12px;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-nav .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            padding: 10px 20px;
+            transition: color 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffd700 !important;
+        }
+
+        .navbar.scrolled .nav-link {
+            color: #343a40 !important;
+        }
+
+        .navbar.scrolled .nav-link:hover {
+            color: #007bff !important;
+        }
+
+        .navbar-nav .btn-book {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: #fff;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .navbar-nav .btn-book:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .navbar-nav .btn-book .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            animation: ripple 1s linear;
+            pointer-events: none;
+        }
+
+        .user-dropdown .nav-link {
+            padding: 5px 15px !important;
+        }
+
+        .user-dropdown img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: transparent;
+            padding: 15px 0;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb-item a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-item.active {
+            color: #343a40;
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 400px);
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #343a40, #1c2526);
+            color: #fff;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        .footer h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #ffd700;
+            position: relative;
+        }
+
+        .footer h5::after {
+            content: '';
+            width: 50px;
+            height: 2px;
+            background: #ffd700;
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+        }
+
+        .footer p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: #ffeb3b;
+        }
+
+        .footer .list-unstyled li {
+            margin-bottom: 12px;
+        }
+
+        .footer .social-icons a {
+            font-size: 2rem;
+            margin: 0 20px;
+            color: #fff;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .footer .social-icons a:hover {
+            color: #ffd700;
+            transform: translateY(-5px);
+        }
+
+        .footer hr {
+            border-color: rgba(255, 255, 255, 0.2);
+            margin: 40px 0;
+        }
+
+        .footer .text-center {
+            font-size: 0.9rem;
+        }
+
+        /* Newsletter Form */
+        .newsletter-form .form-control {
+            border-radius: 25px 0 0 25px;
+            border: none;
+            padding: 12px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .newsletter-form .btn-subscribe {
+            border-radius: 0 25px 25px 0;
+            background-color: #007bff;
+            border: none;
+            padding: 12px 25px;
+            color: #fff;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .newsletter-form .btn-subscribe:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #007bff;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #backToTop:hover {
+            background-color: #0056b3;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand animate__animated animate__fadeInLeft" href="@Url.Action("Index", "Home")">
+                <img src="~/Content/Images/logo.png" alt="Logo">
+                Khách sạn Sang Trọng
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Home")">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Rooms")">Đặt phòng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "Services")">Dịch vụ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Contact", "Home")">Liên hệ</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="customersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Khách hàng
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="customersDropdown">
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Customers")">Danh sách khách hàng</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Create", "Customers")">Thêm khách hàng</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="inventoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Kho hàng
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="inventoriesDropdown">
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Inventories")">Danh sách mặt hàng</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Create", "Inventories")">Thêm mặt hàng</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-book" href="@Url.Action("Create", "Bookings")">
+                            <span>Đặt phòng ngay</span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown user-dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://via.placeholder.com/35" alt="User Avatar">
+                            <span>Tài khoản</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i> Hồ sơ</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <div class="container">
+                <ol class="breadcrumb animate__animated animate__fadeInDown">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+                    @if (ViewBag.Breadcrumb != null)
+                    {
+                        foreach (var item in ViewBag.Breadcrumb as List<(string Name, string Url)>)
+                        {
+                            if (item.Url != null)
+                            {
+                                <li class="breadcrumb-item"><a href="@item.Url">@item.Name</a></li>
+                            }
+                            else
+                            {
+                                <li class="breadcrumb-item active" aria-current="page">@item.Name</li>
+                            }
+                        }
+                    }
+                </ol>
+            </div>
+        </nav>
+        <!-- Nội dung chính -->
+        <div class="container">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 animate__animated animate__fadeInUp">
+                    <h5>Về chúng tôi</h5>
+                    <p>Khách sạn Sang Trọng tọa lạc tại trung tâm thành phố, mang đến trải nghiệm nghỉ dưỡng cao cấp với bể bơi hiện đại, nhà hàng 5 sao và dịch vụ spa thư giãn.</p>
+                </div>
+                <div class="col-md-2 mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index", "Home")">Trang chủ</a></li>
+                        <li><a href="@Url.Action("Index", "Rooms")">Đặt phòng</a></li>
+                        <li><a href="@Url.Action("Index", "Services")">Dịch vụ</a></li>
+                        <li><a href="@Url.Action("Contact", "Home")">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                    <h5>Liên hệ</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Đường ABC, Quận 1, TP.HCM</p>
+                    <p><i class="fas fa-phone me-2"></i> (+84) 123 456 789</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@khachsangtrong.com</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="animate__animated animate__bounceIn" style="animation-delay: 0.6s;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="animate__animated animate__bounceIn" style="animation-delay: 0.8s;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="animate__animated animate__bounceIn" style="animation-delay: 1s;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
+                    <h5>Đăng ký nhận tin</h5>
+                    <p>Nhận thông tin ưu đãi và tin tức mới nhất từ Khách sạn Sang Trọng.</p>
+                    <form class="newsletter-form d-flex">
+                        <input type="email" class="form-control" placeholder="Nhập email của bạn" required>
+                        <button type="submit" class="btn btn-subscribe"><i class="fas fa-paper-plane me-2"></i> Đăng ký</button>
+                    </form>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">© 2025 Khách sạn Sang Trọng. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" id="backToTop" title="Quay lại đầu trang">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- JavaScript cho hiệu ứng cuộn và các tính năng khác -->
+    <script>
+        // Hiệu ứng cuộn cho navbar
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Hiệu ứng ripple cho nút "Đặt phòng ngay"
+        document.querySelectorAll('.btn-book').forEach(button => {
+            button.addEventListener('click', function (e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+                button.appendChild(ripple);
+            });
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', function (e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Ngăn gửi form newsletter (chỉ để demo)
+        document.querySelector('.newsletter-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn đã đăng ký nhận tin!');
+        });
+    </script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

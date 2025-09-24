@@ -1,0 +1,37 @@
+﻿@model List<object>
+<h2>Báo cáo đặt phòng</h2>
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+<form method="get">
+    <label>Ngày bắt đầu:</label>
+    <input type="date" name="startDate" value="@ViewBag.StartDate" />
+    <label>Ngày kết thúc:</label>
+    <input type="date" name="endDate" value="@ViewBag.EndDate" />
+    <button type="submit">Lọc</button>
+</form>
+<p>Tổng số phòng: @ViewBag.TotalRooms</p>
+<p>Tổng số phòng đã đặt: @ViewBag.TotalBooked</p>
+<p>Tổng số phòng khả dụng: @ViewBag.TotalAvailable</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Loại phòng</th>
+            <th>Tổng số phòng</th>
+            <th>Phòng khả dụng</th>
+            <th>Phòng đã đặt</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.GetType().GetProperty("LoaiPhong").GetValue(item)</td>
+                <td>@item.GetType().GetProperty("TotalRooms").GetValue(item)</td>
+                <td>@item.GetType().GetProperty("AvailableRooms").GetValue(item)</td>
+                <td>@item.GetType().GetProperty("BookedRooms").GetValue(item)</td>
+            </tr>
+        }
+    </tbody>
+</table>

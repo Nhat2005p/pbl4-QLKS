@@ -1,0 +1,64 @@
+﻿@model RoomPricing
+
+@{
+    ViewBag.Title = "Chi tiết giá phòng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Giá phòng", Url.Action("Index", "RoomPricings")),
+        ("Chi tiết", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-info-circle me-2"></i> @ViewBag.Title</h2>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-dollar-sign me-2"></i> Chi tiết giá phòng</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h6 class="text-primary fw-bold">Thông tin giá phòng</h6>
+                    <p><strong>Số phòng:</strong> @Model.Room.SoPhong</p>
+                    <p><strong>Ngày bắt đầu:</strong> @Model.NgayBatDau.ToString("dd/MM/yyyy")</p>
+                    <p><strong>Ngày kết thúc:</strong> @Model.NgayKetThuc.ToString("dd/MM/yyyy")</p>
+                    <p><strong>Giá (VND):</strong> @Model.Gia.ToString("N0")</p>
+                    <p><strong>Mô tả:</strong> @Model.MoTa</p>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <a href="@Url.Action("Edit", new { id = Model.PricingId })" class="btn btn-warning shadow-sm"><i class="fas fa-edit me-2"></i> Sửa</a>
+                <a href="@Url.Action("Delete", new { id = Model.PricingId })" class="btn btn-danger shadow-sm ms-2"><i class="fas fa-trash me-2"></i> Xóa</a>
+                <a href="@Url.Action("Index")" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #007bff;
+    }
+
+    .card-body {
+        background-color: #f8f9fa;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

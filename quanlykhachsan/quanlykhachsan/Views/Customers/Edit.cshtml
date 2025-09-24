@@ -1,0 +1,111 @@
+﻿@model Customer
+
+@{
+    ViewBag.Title = "Sửa thông tin khách hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-edit me-2"></i> @ViewBag.Title</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i> Chỉnh sửa khách hàng: @Model.HoTen</h5>
+            </div>
+            <div class="card-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.CustomerId)
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.HoTen, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.HoTen, new { htmlAttributes = new { @class = "form-control shadow-sm" } })
+                    @Html.ValidationMessageFor(model => model.HoTen, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.SoCMND, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.SoCMND, new { htmlAttributes = new { @class = "form-control shadow-sm" } })
+                    @Html.ValidationMessageFor(model => model.SoCMND, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.SoDienThoai, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.SoDienThoai, new { htmlAttributes = new { @class = "form-control shadow-sm" } })
+                    @Html.ValidationMessageFor(model => model.SoDienThoai, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control shadow-sm", @type = "email" } })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.DiemTichLuy, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.DiemTichLuy, new { htmlAttributes = new { @class = "form-control shadow-sm", @type = "number" } })
+                    @Html.ValidationMessageFor(model => model.DiemTichLuy, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.NgayTao, htmlAttributes: new { @class = "form-label fw-bold text-primary" })
+                    @Html.EditorFor(model => model.NgayTao, new { htmlAttributes = new { @class = "form-control shadow-sm", @readonly = "readonly" } })
+                    @Html.ValidationMessageFor(model => model.NgayTao, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary shadow-sm"><i class="fas fa-save me-2"></i> Lưu</button>
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary ms-2 shadow-sm" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #1e3a8a; /* Xanh dương đậm */
+    }
+
+    .card-body {
+        background-color: #fefcbf; /* Vàng nhạt */
+    }
+
+    .form-label {
+        color: #1e3a8a;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        transition: border-color 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 10px rgba(30, 58, 138, 0.2);
+        }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

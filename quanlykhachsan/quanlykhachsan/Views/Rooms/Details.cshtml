@@ -1,0 +1,86 @@
+﻿@model Room
+
+@{
+    ViewBag.Title = "Chi tiết phòng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 animate__animated animate__zoomIn">
+    <h2 class="text-primary mb-4 fw-bold">@ViewBag.Title</h2>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Thông tin phòng: @Model.SoPhong</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 text-primary">Số phòng</dt>
+                <dd class="col-sm-9">@Model.SoPhong</dd>
+
+                <dt class="col-sm-3 text-primary">Loại phòng</dt>
+                <dd class="col-sm-9">@Model.LoaiPhong</dd>
+
+                <dt class="col-sm-3 text-primary">Trạng thái</dt>
+                <dd class="col-sm-9">
+                    @if (Model.TrangThai == "Trống")
+                    {
+                        <span class="badge bg-success">@Model.TrangThai</span>
+                    }
+                    else if (Model.TrangThai == "Đã đặt")
+                    {
+                        <span class="badge bg-warning">@Model.TrangThai</span>
+                    }
+                    else if (Model.TrangThai == "Đang sử dụng")
+                    {
+                        <span class="badge bg-danger">@Model.TrangThai</span>
+                    }
+                    else
+                    {
+                        @Model.TrangThai
+                    }
+                </dd>
+
+                <dt class="col-sm-3 text-primary">Giá cơ bản</dt>
+                <dd class="col-sm-9">@Model.GiaCoBan.ToString("C0", new System.Globalization.CultureInfo("vi-VN"))</dd>
+
+                <dt class="col-sm-3 text-primary">Ngày tạo</dt>
+                <dd class="col-sm-9">@Model.NgayTao.ToString("dd/MM/yyyy")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        @Html.ActionLink("Sửa", "Edit", new { id = Model.RoomId }, new { @class = "btn btn-warning me-2 shadow-sm" })
+        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary shadow-sm" })
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+        transition: transform 0.3s;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+    .row dt {
+        font-weight: 600;
+    }
+
+    .row dd {
+        color: #6c757d;
+    }
+
+    .btn {
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

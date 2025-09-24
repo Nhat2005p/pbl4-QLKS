@@ -1,0 +1,154 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Trang chủ";
+}
+
+<!-- Hero Section -->
+<div class="hero-section" style="background-image: url('~/Content/Images/hotel-image.jpg'); background-size: cover; background-position: center; background-attachment: fixed; height: 800px; position: relative; color: #fff; text-align: center;">
+    <div class="overlay" style="background: rgba(0, 0, 0, 0.7); position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+    <div class="container h-100 d-flex align-items-center justify-content-center position-relative">
+        <div class="animate__animated animate__fadeInDown">
+            <h1 class="display-3 fw-bold mb-4" style="text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7); letter-spacing: 3px;">Chào mừng đến với Khách sạn Sang Trọng</h1>
+            <p class="lead mb-5" style="font-size: 1.6rem; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">Trải nghiệm nghỉ dưỡng đẳng cấp với bể bơi hiện đại và dịch vụ 5 sao.</p>
+            <a href="@Url.Action("Create", "Bookings")" class="btn btn-primary btn-lg animate__animated animate__pulse animate__infinite" style="padding: 15px 50px; border-radius: 50px; font-size: 1.3rem; transition: transform 0.3s;">Đặt phòng ngay</a>
+        </div>
+    </div>
+</div>
+
+<!-- Giới thiệu -->
+<div class="container my-5 animate-on-scroll" data-animation="fadeIn">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h2 class="fw-bold text-primary mb-4">Về chúng tôi</h2>
+            <p class="text-muted">Khách sạn Sang Trọng tọa lạc tại trung tâm thành phố, mang đến không gian thư giãn với bể bơi ngoài trời, nhà hàng cao cấp, và các dịch vụ spa thư giãn. Chúng tôi cam kết mang đến trải nghiệm nghỉ dưỡng đáng nhớ.</p>
+            <a href="@Url.Action("Contact", "Home")" class="btn btn-outline-primary mt-3">Liên hệ ngay</a>
+        </div>
+        <div class="col-md-6">
+            <img src="~/Content/Images/hotel-pool.jpg" alt="Bể bơi" class="img-fluid rounded-circle shadow-lg" style="max-height: 400px; object-fit: cover; border: 5px solid #fff;">
+        </div>
+    </div>
+</div>
+
+<!-- Tính năng nổi bật -->
+<div class="container my-5 animate-on-scroll" data-animation="fadeIn">
+    <h2 class="text-center mb-5 fw-bold text-primary">Tính năng nổi bật</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <i class="fas fa-swimming-pool fa-4x mb-4 text-primary"></i>
+                    <h5 class="fw-bold">Bể bơi ngoài trời</h5>
+                    <p class="text-muted">Thư giãn bên bể bơi với tầm nhìn toàn cảnh thành phố, được bao quanh bởi không gian xanh mát.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <i class="fas fa-utensils fa-4x mb-4 text-primary"></i>
+                    <h5 class="fw-bold">Nhà hàng cao cấp</h5>
+                    <p class="text-muted">Thưởng thức ẩm thực quốc tế với đội ngũ đầu bếp hàng đầu, mang đến trải nghiệm ẩm thực khó quên.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm text-center">
+                <div class="card-body">
+                    <i class="fas fa-spa fa-4x mb-4 text-primary"></i>
+                    <h5 class="fw-bold">Dịch vụ spa</h5>
+                    <p class="text-muted">Trải nghiệm spa thư giãn với các liệu pháp cao cấp, giúp bạn tái tạo năng lượng.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Đánh giá khách hàng -->
+<div class="container my-5 animate-on-scroll" data-animation="fadeIn">
+    <h2 class="text-center mb-5 fw-bold text-primary">Đánh giá từ khách hàng</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-star fa-2x text-warning mb-3"></i>
+                    <p class="fst-italic">"Một trải nghiệm tuyệt vời! Bể bơi rất đẹp và nhân viên cực kỳ thân thiện."</p>
+                    <h6 class="fw-bold">Nguyễn Văn A</h6>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-star fa-2x text-warning mb-3"></i>
+                    <p class="fst-italic">"Ẩm thực tại nhà hàng thật sự xuất sắc, tôi sẽ quay lại!"</p>
+                    <h6 class="fw-bold">Trần Thị B</h6>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-star fa-2x text-warning mb-3"></i>
+                    <p class="fst-italic">"Phòng ốc sạch sẽ, dịch vụ spa rất thư giãn."</p>
+                    <h6 class="fw-bold">Lê Văn C</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Thêm Animate.css và JavaScript cho hiệu ứng -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<script>
+    // Hiệu ứng cuộn trang
+    document.addEventListener('DOMContentLoaded', function () {
+        const elements = document.querySelectorAll('.animate-on-scroll');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const animation = entry.target.getAttribute('data-animation');
+                    entry.target.classList.add('animate__animated', `animate__${animation}`);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        elements.forEach(element => observer.observe(element));
+    });
+</script>
+
+<!-- CSS tùy chỉnh -->
+<style>
+    .hero-section .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+        .hero-section .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+    .text-primary {
+        color: #007bff !important;
+    }
+
+    .text-muted {
+        color: #6c757d !important;
+    }
+
+    .card {
+        transition: transform 0.3s;
+    }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+        }
+
+    .img-fluid:hover {
+        transform: scale(1.05);
+    }
+</style>

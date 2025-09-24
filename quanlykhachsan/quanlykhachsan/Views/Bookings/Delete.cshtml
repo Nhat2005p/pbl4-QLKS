@@ -1,0 +1,102 @@
+﻿@model Booking
+
+@{
+    ViewBag.Title = "Xóa đặt phòng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 animate__animated animate__zoomIn">
+    <h2 class="text-danger mb-4 fw-bold">@ViewBag.Title</h2>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Xác nhận xóa đặt phòng: @Model.BookingId</h5>
+        </div>
+        <div class="card-body">
+            <h4 class="text-muted mb-4">Bạn có chắc chắn muốn xóa đặt phòng này?</h4>
+            <dl class="row">
+                <dt class="col-sm-3 text-primary">Phòng</dt>
+                <dd class="col-sm-9">@Model.Room?.SoPhong</dd>
+
+                <dt class="col-sm-3 text-primary">Khách hàng</dt>
+                <dd class="col-sm-9">@Model.Customer?.HoTen</dd>
+
+                <dt class="col-sm-3 text-primary">Ngày nhận phòng</dt>
+                <dd class="col-sm-9">@Model.NgayNhanPhong.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3 text-primary">Ngày trả phòng</dt>
+                <dd class="col-sm-9">@Model.NgayTraPhong.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3 text-primary">Trạng thái</dt>
+                <dd class="col-sm-9">
+                    @if (Model.TrangThai == "Đã xác nhận")
+                    {
+                        <span class="badge bg-success">@Model.TrangThai</span>
+                    }
+                    else if (Model.TrangThai == "Đã hủy")
+                    {
+                        <span class="badge bg-danger">@Model.TrangThai</span>
+                    }
+                    else if (Model.TrangThai == "Hoàn thành")
+                    {
+                        <span class="badge bg-primary">@Model.TrangThai</span>
+                    }
+                    else
+                    {
+                        @Model.TrangThai
+                    }
+                </dd>
+
+                <dt class="col-sm-3 text-primary">Tiền cọc</dt>
+                <dd class="col-sm-9">@Model.TienCoc.ToString("C0", new System.Globalization.CultureInfo("vi-VN"))</dd>
+
+                <dt class="col-sm-3 text-primary">Tổng tiền</dt>
+                <dd class="col-sm-9">@Model.TongTien.ToString("C0", new System.Globalization.CultureInfo("vi-VN"))</dd>
+
+                <dt class="col-sm-3 text-primary">Ngày tạo</dt>
+                <dd class="col-sm-9">@Model.NgayTao.ToString("dd/MM/yyyy")</dd>
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-danger shadow-sm">Xóa</button>
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary ms-2 shadow-sm" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+        transition: transform 0.3s;
+    }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+    .row dt {
+        font-weight: 600;
+    }
+
+    .row dd {
+        color: #6c757d;
+    }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>

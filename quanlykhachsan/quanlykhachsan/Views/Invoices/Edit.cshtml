@@ -1,0 +1,53 @@
+﻿@model quanlykhachsan.Models.Invoice
+
+@{
+    ViewBag.Title = "Chỉnh sửa hóa đơn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+ {
+             ("Đặt phòng", Url.Action("Index", "Bookings")),
+             ("Hóa đơn", Url.Action("Index", "Invoices")),
+             ("Chỉnh sửa", null)
+         };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-edit me-2"></i> @ViewBag.Title</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-edit me-2"></i> Cập nhật hóa đơn #@Model.InvoiceId</h5>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-primary">Tổng tiền</label>
+                            <p class="form-control-plaintext">@Model.TongTien.ToString("N0") VND</p>
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.PhuongThucThanhToan, "Phương thức thanh toán", new { @class = "form-label fw-bold text-primary" })
+                            @Html.DropDownListFor(model => model.PhuongThucThanhToan, (SelectList)ViewBag.PaymentMethods, "Chọn phương thức", new { @class = "form-select", required = "required" })
+                            @Html.ValidationMessageFor(model => model.PhuongThucThanhToan, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary shadow-sm"><i class="fas fa-save me-2"></i> Xác nhận thanh toán</button>
+                            <a href="@Url.Action("Index", "Bookings")" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Quay lại</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

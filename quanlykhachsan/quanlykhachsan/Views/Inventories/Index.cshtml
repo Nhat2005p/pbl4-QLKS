@@ -1,0 +1,168 @@
+﻿@model IEnumerable<Inventory>
+
+@{
+    ViewBag.Title = "Danh sách mặt hàng trong kho";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-warehouse me-2"></i> @ViewBag.Title</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-lg p-4">
+                <form method="get" action="@Url.Action("Index")">
+                    <div class="input-group">
+                        <span class="input-group-text bg-primary text-white"><i class="fas fa-search"></i></span>
+                        <input type="text" name="searchString" class="form-control" placeholder="Tìm kiếm theo tên mặt hàng..." value="@ViewBag.SearchString">
+                        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <p>
+        @Html.ActionLink("Thêm mặt hàng mới", "Create", null, new { @class = "btn btn-primary btn-lg shadow-sm" })
+    </p>
+
+    <!-- Biểu đồ số lượng hàng tồn kho -->
+    <div class="card shadow-lg mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i> Biểu đồ số lượng hàng tồn kho</h5>
+        </div>
+        <div class="card-body">
+            <canvas id="inventoryChart" style="max-height: 400px;"></canvas>
+        </div>
+    </div>
+
+    <div class="card shadow-lg">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th>Hình ảnh</th>
+                        <th>Tên mặt hàng</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                        <th>Ngày cập nhật</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="animate__animated animate__fadeInUp">
+                            <td>
+                                <img src="https://via.placeholder.com/50" alt="Hình ảnh mặt hàng" class="rounded-circle" style="width: 50px; height: 50px;">
+                            </td>
+                            <td>@item.TenMatHang</td>
+                            <td class="@(item.SoLuong < 5 ? "low-stock" : "")">
+                                @item.SoLuong
+                                @if (item.SoLuong < 5)
+                                {
+                                    <span class="badge bg-danger ms-2">Cảnh báo: Số lượng thấp</span>
+                                }
+                            </td>
+                            <td>@item.DonGia.ToString("N0") VNĐ</td>
+                            <td>@item.NgayCapNhat.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @Html.ActionLink("Chi tiết", "Details", new { id = item.ItemId }, new { @class = "btn btn-info btn-sm me-1 shadow-sm" })
+                                @Html.ActionLink("Sửa", "Edit", new { id = item.ItemId }, new { @class = "btn btn-warning btn-sm me-1 shadow-sm" })
+                                @Html.ActionLink("Xóa", "Delete", new { id = item.ItemId }, new { @class = "btn btn-danger btn-sm shadow-sm" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+
+@section Scripts {
+    <script>
+        // Lấy dữ liệu cho biểu đồ
+        fetch('/Inventories/GetChartData')
+            .then(response => response.json())
+            .then(data => {
+                const ctx = document.getElementById('inventoryChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.labels,
+                        datasets: [{
+                            label: 'Số lượng tồn kho',
+                            data: data.data,
+                            backgroundColor: '#1e3a8a',
+                            borderColor: '#1e3a8a',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Số lượng'
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Tên mặt hàng'
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+    </script>
+}
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .table thead {
+        background-color: #1e3a8a; /* Xanh dương đậm */
+    }
+
+    .table tbody tr:hover {
+        background-color: #fefcbf; /* Vàng nhạt */
+        transform: scale(1.01);
+        transition: transform 0.3s;
+    }
+
+    .btn {
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+    .input-group-text {
+        border-radius: 8px 0 0 8px;
+    }
+
+    .form-control, .btn {
+        border-radius: 8px;
+    }
+
+        .form-control:focus {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 10px rgba(30, 58, 138, 0.2);
+        }
+
+    .low-stock {
+        color: #dc2626; /* Đỏ */
+        font-weight: bold;
+    }
+</style>    

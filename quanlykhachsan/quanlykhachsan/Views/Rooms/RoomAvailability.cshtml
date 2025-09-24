@@ -1,0 +1,27 @@
+﻿@model List<object>
+<h2>Hiệu suất phòng</h2>
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+<p>Tổng số phòng: @ViewBag.TotalRooms</p>
+<p>Tổng số phòng khả dụng: @ViewBag.TotalAvailable</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Loại phòng</th>
+            <th>Tổng số phòng</th>
+            <th>Phòng khả dụng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.GetType().GetProperty("LoaiPhong").GetValue(item)</td>
+                <td>@item.GetType().GetProperty("TotalRooms").GetValue(item)</td>
+                <td>@item.GetType().GetProperty("AvailableRooms").GetValue(item)</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,104 @@
+﻿@model ServiceOrder
+
+@{
+    ViewBag.Title = "Tạo đơn đặt dịch vụ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Breadcrumb = new List<(string Name, string Url)>
+{
+        ("Đơn đặt dịch vụ", Url.Action("Index", "ServiceOrders")),
+        ("Tạo mới", null)
+    };
+}
+
+<div class="container my-5 animate__animated animate__fadeIn">
+    <h2 class="text-primary mb-4 fw-bold"><i class="fas fa-plus me-2"></i> @ViewBag.Title</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-concierge-bell me-2"></i> Tạo đơn đặt dịch vụ mới</h5>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.BookingId, "Mã đặt phòng", new { @class = "form-label fw-bold text-primary" })
+                            @Html.DropDownListFor(model => model.BookingId, (SelectList)ViewBag.BookingId, "Chọn mã đặt phòng", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.BookingId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.ServiceId, "Dịch vụ", new { @class = "form-label fw-bold text-primary" })
+                            @Html.DropDownListFor(model => model.ServiceId, (SelectList)ViewBag.ServiceId, "Chọn dịch vụ", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(model => model.ServiceId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.SoLuong, "Số lượng", new { @class = "form-label fw-bold text-primary" })
+                            @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1" } })
+                            @Html.ValidationMessageFor(model => model.SoLuong, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-4">
+                            @Html.LabelFor(model => model.NgayDat, "Ngày đặt", new { @class = "form-label fw-bold text-primary" })
+                            @Html.EditorFor(model => model.NgayDat, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                            @Html.ValidationMessageFor(model => model.NgayDat, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary shadow-sm"><i class="fas fa-save me-2"></i> Tạo đơn</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-arrow-left me-2"></i> Quay lại</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<style>
+    .card {
+        border-radius: 15px;
+        background-color: #fff;
+    }
+
+    .card-header {
+        background-color: #007bff;
+    }
+
+    .card-body {
+        background-color: #f8f9fa;
+    }
+
+    .form-label {
+        color: #007bff;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        transition: border-color 0.3s;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+        }
+
+    .btn {
+        border-radius: 25px;
+        padding: 10px 25px;
+        transition: transform 0.2s;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+</style>
